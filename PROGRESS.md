@@ -2,16 +2,19 @@
 
 Persistent progress log. **Read this first when resuming.** Update at the end of every major stage.
 
-## Status: STAGE 4 in progress (level panels) — engine & screens written, not yet compiled/tested
+## Status: ALL FEATURES BUILT & TESTED — published as a claude.ai artifact; Vercel/Netlify deploy pending (needs the user's account)
 
 | Stage | Description | Status |
 |---|---|---|
 | 1 | Project scaffold, content extraction, palette, PROGRESS.md | ✅ done |
-| 2 | Engine: sprites, renderer, input, audio, rooms, progress store | ✅ written (untested) |
-| 3 | Title screen, hub, HUD, tutorial, star map, transitions | ✅ written (untested) |
-| 4 | Levels 1–3 (Meet the Player, CV viewer, Reflection Archive + galleries) | ⏳ in progress |
-| 5 | Levels 4–6 (Flipbook, Inner Universe constellation, Final journey + Mission Complete) | ⬜ |
-| 6 | Testing (Playwright, desktop + mobile), build, deployment, README | ⬜ |
+| 2 | Engine: sprites, renderer, input, audio, rooms, progress store | ✅ done |
+| 3 | Title screen, hub, HUD, tutorial, star map, transitions | ✅ done |
+| 4 | Levels 1–3 (Meet the Player, CV viewer, Reflection Archive + galleries) | ✅ done |
+| 5 | Levels 4–6 (Flipbook, Inner Universe constellation, Final journey + Mission Complete) | ✅ done |
+| 6 | Testing, build, README, publish | ✅ tested (Playwright desktop + mobile, full playthrough, prod build); artifact published |
+
+Published artifact (private until shared from claude.ai): https://claude.ai/artifact/LvphWwfBnwRbfjvkMHDzFn
+(slug a161731a-e8cc-415e-9065-0f84e43972fd). To republish: `npm run build`, then publish every file in dist/ EXCEPT the PDF.
 
 ## Completed
 - Read all source documents (copies in `docs/source-documents/`). Reference palettes in `docs/references/`.
@@ -37,8 +40,10 @@ Persistent progress log. **Read this first when resuming.** Update at the end of
 - Name: manifesto says **"Habiba Salem"**, CV/interview say **"Habiba Balboul"**. UI uses "Habiba Balboul"; manifesto text kept verbatim.
 - Persistence: the cloud container is temporary — the project should be pushed to a GitHub repo to survive between sessions.
 
-## Known issues
-- none yet
+## Known issues / limits
+- In the claude.ai artifact viewer, file downloads are blocked, so the CV "Download PDF" button hides itself there (works on Vercel/Netlify).
+- Avatar can walk over floor crystal decorations (purely cosmetic).
+- Class photo galleries show placeholder frames until photos are added to src/assets/gallery/class-N/.
 
 ## File map
 - `src/engine/` palette, sprites (text grids), draw (sprite raster, stars, nebula, planets), pixelFont, input, audio (WebAudio synth), storage, progress (localStorage store + hook)
@@ -48,6 +53,11 @@ Persistent progress log. **Read this first when resuming.** Update at the end of
 - `src/levels/` PlayerIdPanel, CVPanel, ReflectionPanel, Flipbook, InnerUniverse, FinalJourney (+ levels.css)
 - `src/content/` all text: site.ts, levels.ts, player.ts, interview.ts, gallery.ts, content.ts + JSON
 
+## Testing notes
+- Dev-only hook `window.__hons` (world, setPanel, travel) exists only in `npm run dev`, stripped from builds.
+- Playwright scripts used: full playthrough (fresh save → Mission Complete), panel screenshots desktop + iPhone 13, prod smoke test (Pixel 7 D-pad). All passed with zero console errors.
+
 ## Next steps
-- Write `src/levels/*` panels + `levels.css`, then `npm run build` and fix TS errors.
-- Playwright screenshots (desktop + mobile) of every screen; fix visuals.
+1. Push the repo to GitHub (git is initialised locally on branch `main`), then import it on Vercel → public URL.
+2. User adds class photos to src/assets/gallery/class-1..5 (+ optional captions in src/content/gallery.ts).
+3. Resolve the name question (Salem vs Balboul) if a change is wanted.
