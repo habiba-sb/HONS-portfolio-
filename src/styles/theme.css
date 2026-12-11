@@ -1,0 +1,25 @@
+/* Design tokens — colours from the reference palettes (see docs/references). */
+:root {
+  --void: #080A16;
+  --mirage: #131627;
+  --navy: #0B1C3B;
+  --deep: #14245A;
+  --ultra: #2140AB;
+  --purple: #7046A7;
+  --violet: #7A4BA8;
+  --magenta: #C051A5;
+  --orchid: #D58BE8;
+  --pink: #EA9BBC;
+  --cyan: #6EC9E8;
+  --lav: #C8D4F6;
+  --gold: #F6D48F;
+  --white: #FFF8F0;
+  --ink: #E9EDFF;            /* body text on dark */
+  --muted: #A6B0DA;
+
+  --f-title: 'Press Start 2P', ui-monospace, monospace;
+  --f-ui: 'VT323', ui-monospace, monospace;
+  --f-read: 'Lexend', system-ui, sans-serif;
+  --f-mag: 'Lora', Georgia, serif;
+  color-scheme: dark;
+}
