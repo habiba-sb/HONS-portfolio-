@@ -3,11 +3,12 @@ import { avatar } from '../engine/sprites';
 import { SpriteImg } from '../components/SpriteImg';
 import { Window } from '../components/Window';
 import './levels.css';
+import { levelById } from '../content/levels';
 
-/** LEVEL 01 — the player's character sheet. */
+/** Meet the Player — the player's character sheet. */
 export function PlayerIdPanel({ onClose }: { onClose: () => void }) {
   return (
-    <Window title="Player ID" tag="LEVEL 01" onClose={onClose} footer={<><span className="t-ui muted">Player 1 · ready</span><button className="pbtn gold" onClick={onClose}>Continue ▶</button></>}>
+    <Window title="Player ID" tag={`LEVEL ${levelById('player').num}`} onClose={onClose} footer={<><span className="t-ui muted">Player 1 · ready</span><button className="pbtn gold" onClick={onClose}>Continue ▶</button></>}>
       <div className="idcard">
         <div className="id-portrait">
           <div className="id-frame"><SpriteImg def={avatar.down[0]} scale={7} label="Pixel-art avatar: curly dark brown hair and thick-framed glasses" /></div>

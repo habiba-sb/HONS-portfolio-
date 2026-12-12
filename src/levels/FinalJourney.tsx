@@ -6,13 +6,14 @@ import { C } from '../engine/palette';
 import { ship } from '../engine/sprites';
 import { PixelCanvas, type DrawFn } from '../components/PixelCanvas';
 import './levels.css';
+import { levelById } from '../content/levels';
 
 const PLANETS: [string, string, string][] = [
   [C.lav, C.cyan, C.ultra], [C.gold, C.amber, C.purple], [C.pink, C.magenta, C.purple],
   [C.cyan, C.ultra, C.navy], [C.orchid, C.violet, C.mirage], [C.gold, C.pink, C.magenta],
 ];
 
-/** LEVEL 06 — the overall reflection told as a final flight, one log entry at a time. */
+/** What I Take With Me — the overall reflection told as a final flight, one log entry at a time. */
 export function FinalJourney({ onClose, onComplete }: { onClose: () => void; onComplete: () => void }) {
   const paras = finalReflection.paragraphs;
   const [step, setStep] = useState(-1); // -1 = intro card
@@ -67,7 +68,7 @@ export function FinalJourney({ onClose, onComplete }: { onClose: () => void; onC
     <div className="journey" role="dialog" aria-modal="true" aria-label="What I Take With Me">
       <PixelCanvas draw={draw} target={170} />
       <header className="journey-head">
-        <span className="tag">LEVEL 06</span>
+        <span className="tag">LEVEL {levelById('final').num}</span>
         <span className="journey-name">What I Take With Me</span>
         <button className="pbtn icon" onClick={() => { sfx.close(); onClose(); }} aria-label="Leave the flight">X</button>
       </header>

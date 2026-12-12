@@ -6,6 +6,7 @@ import { isRead, useProgress } from '../engine/progress';
 import { PixelCanvas, type DrawFn } from '../components/PixelCanvas';
 import { Window } from '../components/Window';
 import './levels.css';
+import { levelById } from '../content/levels';
 
 // One star per manifesto section; colours from the palette.
 const STARS = [
@@ -38,7 +39,7 @@ function Label({ n, title, above }: { n: number; title: string; above: boolean }
   return <text className="nlabel">{lines.map((l, i) => <tspan key={i} x="0" y={y0 + i * lh}>{l}</tspan>)}</text>;
 }
 
-/** LEVEL 05 — the Personal Manifesto as a constellation of six stars. */
+/** The Inner Universe — the Personal Manifesto as a constellation of six stars. */
 export function InnerUniverse({ onClose, onRead }: { onClose: () => void; onRead: (n: number) => void }) {
   const p = useProgress();
   const [sel, setSel] = useState<number | null>(null);
@@ -59,7 +60,7 @@ export function InnerUniverse({ onClose, onRead }: { onClose: () => void; onRead
   useEffect(() => { readerRef.current?.scrollTo(0, 0); }, [sel]);
 
   return (
-    <Window title={manifesto.title} tag="LEVEL 05" onClose={onClose} className="inner-window" escCloses={() => { if (sel !== null) { setSel(null); return false; } return true; }}
+    <Window title={manifesto.title} tag={`LEVEL ${levelById('inner').num}`} onClose={onClose} className="inner-window" escCloses={() => { if (sel !== null) { setSel(null); return false; } return true; }}
       footer={<><span className="t-ui charted">★ {charted} / 6 stars charted</span><span className="t-ui muted">Select a star to read that part of my manifesto</span></>}>
       <div className="sky" ref={box}>
         <PixelCanvas draw={draw} target={160} />

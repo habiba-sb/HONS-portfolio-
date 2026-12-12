@@ -4,6 +4,7 @@ import { site } from '../content/site';
 import { sfx } from '../engine/audio';
 import { Window } from '../components/Window';
 import './flipbook.css';
+import { levelById } from '../content/levels';
 
 const RATIO = 930 / 1315; // page width / height of the original report
 const N = interviewPages.length;
@@ -74,7 +75,7 @@ function PageView({ page, index }: { page: Page; index: number }) {
   );
 }
 
-/** LEVEL 04 — the interview report as an in-game flipbook. */
+/** Beyond the Classroom — the interview report as an in-game flipbook. */
 export function FlipbookPanel({ onClose, onFinished }: { onClose: () => void; onFinished: () => void }) {
   const stage = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 800, h: 600 });
@@ -143,7 +144,7 @@ export function FlipbookPanel({ onClose, onFinished }: { onClose: () => void; on
     : `Page ${page + 1} / ${N}`;
 
   return (
-    <Window title="Behind the Innovation" tag="LEVEL 04" onClose={onClose} className="flip-window" footer={
+    <Window title={levelById('interview').name} tag={`LEVEL ${levelById('interview').num}`} onClose={onClose} className="flip-window" footer={
       <>
         <button className="pbtn sm" onClick={() => turn(-1)} disabled={atStart}>◀ Prev</button>
         <span className="flip-counter t-ui" aria-live="polite">{counter}</span>

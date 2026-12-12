@@ -6,10 +6,10 @@ Visitors press **START**, walk a pixel avatar around a small universe and open s
 | # | Level | Content |
 |---|---|---|
 | 01 | Meet the Player | Character sheet + dialogue terminals (from the Manifesto, CV and Course Reflection) |
-| 02 | Player Profile | The complete CV as one page (zoom, large view, PDF download) |
-| 03 | Reflection Archive | Five class reflections, each with its own photo gallery |
-| 04 | Behind the Innovation | The entrepreneurial interview as a 3D flipbook |
-| 05 | The Inner Universe | The personal manifesto as a constellation of six stars |
+| 02 | The Inner Universe | The personal manifesto as a constellation of six stars |
+| 03 | Five Worlds, Five Perspectives | Five class reflections, each with its own photo gallery |
+| 04 | Beyond the Classroom | The entrepreneurial interview as a 3D flipbook |
+| 05 | Player Profile | The complete CV as one page (zoom, large view, PDF download) |
 | 06 | What I Take With Me | The overall course reflection as a final flight → **MISSION COMPLETE** |
 
 Built with React 18 + TypeScript + Vite, HTML5 Canvas for the game world, Web Audio for the sound
@@ -67,11 +67,11 @@ All text lives in `src/content/` and is separate from the game code.
 | What | File |
 |---|---|
 | Title screen, welcome and ending text | `src/content/site.ts` |
-| Level names, descriptions, planet colours | `src/content/levels.ts` |
+| Level names, descriptions, planet colours, **order** | `src/content/levels.ts` (array order = level order; also reorder the hub portals in `src/game/rooms.ts`) |
 | Level 01 character sheet and dialogue lines | `src/content/player.ts` |
 | Level 03 class reflections | `src/content/class-reflections.json` |
 | Level 04 interview pages | `src/content/interview.ts` |
-| Level 05 manifesto | `src/content/manifesto.json` |
+| Level 02 manifesto | `src/content/manifesto.json` |
 | Level 06 final reflection | `src/content/final-reflection.json` (+ chapter labels in `content.ts`) |
 | CV | replace `public/cv/cv-page.png` (image shown in game) and `public/cv/Habiba_Balboul_CV.pdf` |
 
@@ -82,7 +82,7 @@ or re-run the script after editing the text files.
 To re-render the CV image after changing the PDF:
 `pdftoppm -png -r 220 -singlefile your-cv.pdf public/cv/cv-page`
 
-## Add photos to the Reflection Archive (Level 03)
+## Add photos to Five Worlds, Five Perspectives (Level 03)
 
 1. Put image files (`.jpg`, `.png`, `.webp`) into the class folder:
 

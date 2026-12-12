@@ -1,4 +1,4 @@
-// LEVEL 01 — Meet the Player. Facts come from the CV and the Personal Manifesto;
+// Level 01 — Meet the Player. Facts come from the CV and the Personal Manifesto;
 // dialogue lines are quoted from the Manifesto and the Overall Course Reflection without rewording.
 export const playerCard = {
   name: 'Habiba Balboul',

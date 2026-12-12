@@ -17,6 +17,13 @@ Published artifact (private until shared from claude.ai): https://claude.ai/arti
 (slug a161731a-e8cc-415e-9065-0f84e43972fd). To republish: `npm run build`, then publish every file in dist/ EXCEPT the PDF.
 
 ## Completed
+- **Update (Dec 2026):** levels re-ordered to 01 Meet the Player · 02 The Inner Universe · 03 Five Worlds, Five Perspectives ·
+  04 Beyond the Classroom · 05 Player Profile (CV) · 06 What I Take With Me. Level numbers/tags in panels now come from
+  `levels.ts` (no hard-coded "LEVEL 0x"); hub portals in `rooms.ts` re-ordered so the dotted path follows the new order.
+  Dr. Yousri corrected to "psychology professor" in `class-reflections.json` (user's correction; the original source txt in
+  docs/ is left as received). Class photos added: class-1 Debate (2), class-2 Guest Speaker (2), class-3 Marketplace (3),
+  class-5 Potluck (2 — the user mentioned a 3rd but only 9 images arrived); class-4 Media Literacy left empty on purpose
+  (placeholder frames) for the user to fill in.
 - Read all source documents (copies in `docs/source-documents/`). Reference palettes in `docs/references/`.
 - Vite + React 18 + TypeScript project, deps installed (`npm install`). `vercel.json`, `netlify.toml`, `vite.config.ts` (base `./`).
 - `scripts/extract-content.py` → verbatim JSON: `src/content/manifesto.json`, `class-reflections.json`, `final-reflection.json`.
@@ -43,7 +50,7 @@ Published artifact (private until shared from claude.ai): https://claude.ai/arti
 ## Known issues / limits
 - In the claude.ai artifact viewer, file downloads are blocked, so the CV "Download PDF" button hides itself there (works on Vercel/Netlify).
 - Avatar can walk over floor crystal decorations (purely cosmetic).
-- Class photo galleries show placeholder frames until photos are added to src/assets/gallery/class-N/.
+- Media Literacy (class-4) shows placeholder frames until the user adds photos to src/assets/gallery/class-4/. Potluck has 2 of 3 photos.
 
 ## File map
 - `src/engine/` palette, sprites (text grids), draw (sprite raster, stars, nebula, planets), pixelFont, input, audio (WebAudio synth), storage, progress (localStorage store + hook)
@@ -58,6 +65,8 @@ Published artifact (private until shared from claude.ai): https://claude.ai/arti
 - Playwright scripts used: full playthrough (fresh save → Mission Complete), panel screenshots desktop + iPhone 13, prod smoke test (Pixel 7 D-pad). All passed with zero console errors.
 
 ## Next steps
-1. Push the repo to GitHub (git is initialised locally on branch `main`), then import it on Vercel → public URL.
-2. User adds class photos to src/assets/gallery/class-1..5 (+ optional captions in src/content/gallery.ts).
+1. Push to https://github.com/habiba-sb/HONS-portfolio- (blocked until the user connects GitHub to Claude at
+   claude.ai/connect-github; then `add_repo` habiba-sb/HONS-portfolio- with push access, `git remote add origin ...`,
+   `git push -u origin main`). Then import the repo on Vercel → public URL.
+2. User adds Media Literacy photos (src/assets/gallery/class-4/) and the 3rd potluck photo (class-5/03-potluck.jpg).
 3. Resolve the name question (Salem vs Balboul) if a change is wanted.

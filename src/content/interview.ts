@@ -1,4 +1,4 @@
-// LEVEL 04 — Entrepreneurial Interview Report (transcribed verbatim from "Interview_Report_book.pdf").
+// Beyond the Classroom — Entrepreneurial Interview Report (transcribed verbatim from "Interview_Report_book.pdf").
 // Each entry in `interviewPages` is one flipbook page. Edit the text here; the layout adapts automatically.
 import building from '../assets/interview/emerson-building.jpg';
 import portrait from '../assets/interview/mazen-ghannam.png';

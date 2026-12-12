@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Window } from '../components/Window';
 import './levels.css';
+import { levelById } from '../content/levels';
 
 const base = import.meta.env.BASE_URL;
 const IMG = `${base}cv/cv-page.png`;
 const PDF = `${base}cv/Habiba_Balboul_CV.pdf`;
 const ZOOMS = [1, 1.35, 1.75, 2.25];
 
-/** LEVEL 02 — the complete CV as one page, with zoom and download. */
+/** Player Profile — the complete CV as one page, with zoom and download. */
 export function CVPanel({ onClose }: { onClose: () => void }) {
   const [z, setZ] = useState(0);
   const [hasPdf, setHasPdf] = useState(false);
@@ -15,7 +16,7 @@ export function CVPanel({ onClose }: { onClose: () => void }) {
     fetch(PDF, { method: 'HEAD' }).then((r) => setHasPdf(r.ok && !(r.headers.get('content-type') ?? '').includes('html'))).catch(() => setHasPdf(false));
   }, []);
   return (
-    <Window title="Player Profile · My CV" tag="LEVEL 02" onClose={onClose} className="cv-window" footer={
+    <Window title="Player Profile · My CV" tag={`LEVEL ${levelById('cv').num}`} onClose={onClose} className="cv-window" footer={
       <>
         <div className="row-gap">
           <button className="pbtn icon" onClick={() => setZ(Math.max(0, z - 1))} disabled={z === 0} aria-label="Zoom out">−</button>

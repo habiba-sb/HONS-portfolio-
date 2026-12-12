@@ -9,7 +9,7 @@ import './levels.css';
 
 interface Props { index: number; onClose: () => void; onNavigate: (i: number) => void }
 
-/** LEVEL 03 — one class reflection with its photo gallery. */
+/** Five Worlds, Five Perspectives — one class reflection with its photo gallery. */
 export function ReflectionPanel({ index, onClose, onNavigate }: Props) {
   const sec = classReflections.sections[index];
   const st = classStyles[index];
