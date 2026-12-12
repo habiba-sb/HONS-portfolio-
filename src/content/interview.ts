@@ -1,5 +1,7 @@
 // Beyond the Classroom — Entrepreneurial Interview Report (transcribed verbatim from "Interview_Report_book.pdf").
-// Each entry in `interviewPages` is one flipbook page. Edit the text here; the layout adapts automatically.
+// Content is written here in reading order (grouped roughly as in the PDF). The flipbook flows it onto as many
+// fixed-size pages as needed (see src/levels/Flipbook.tsx), so text is never cut off. A numbered heading ('h') or a
+// photo collage always starts a new page.
 import building from '../assets/interview/emerson-building.jpg';
 import portrait from '../assets/interview/mazen-ghannam.png';
 import trip1 from '../assets/interview/field-trip-1.jpg';
@@ -11,15 +13,15 @@ import plant from '../assets/interview/plant-model.jpg';
 export type Block =
   | { t: 'h'; n?: number; text: string }          // numbered section heading
   | { t: 'sub'; text: string }                   // sub heading
-  | { t: 'p'; text: string }
-  | { t: 'list'; ordered?: boolean; items: string[]; boxed?: boolean }
+  | { t: 'p'; text: string; cont?: boolean }      // cont: continues a paragraph from the previous page
+  | { t: 'list'; ordered?: boolean; items: string[]; boxed?: boolean; start?: number }
   | { t: 'timeline'; items: { when: string; role: string; note?: string }[] }
   | { t: 'qa'; q: string; a: string[] }
-  | { t: 'img'; src: string; alt: string; caption?: string; round?: boolean; float?: 'right' }
+  | { t: 'img'; src: string; alt: string; caption?: string; round?: boolean; float?: 'right'; h?: number }
   | { t: 'photos'; items: { src: string; alt: string }[]; caption: string }
   | { t: 'defs'; items: { term: string; text: string }[] };
 
-export interface Page { kind?: 'cover' | 'back'; blocks: Block[] }
+export interface Page { kind?: 'cover' | 'back' | 'blank'; blocks: Block[]; section?: string; end?: boolean }
 
 export const interviewMeta = {
   title: ['ENTREPRENEURIAL', 'INTERVIEW', 'REPORT'],

@@ -17,6 +17,12 @@ Published artifact (private until shared from claude.ai): https://claude.ai/arti
 (slug a161731a-e8cc-415e-9065-0f84e43972fd; now public, latest version 1797083202-30f1 with the new level order + photos). To republish: `npm run build`, then publish every file in dist/ EXCEPT the PDF.
 
 ## Completed
+- **Flipbook rebuilt (Dec 2026):** text used to overflow/clip on the fixed-ratio pages. Now every page is laid out at
+  a fixed design size (420×594 px) and scaled to fit the screen, and the content in `src/content/interview.ts` is
+  auto-paginated at runtime (`paginate()` in `src/levels/Flipbook.tsx`): numbered headings and the photo collage start
+  new pages, headings stay with their text, long paragraphs / Q&A answers / lists continue on the next page, a picture
+  alone on a page is shown large. Result: 18 pages (cover + 16 + back), zero overflow on desktop, laptop and phone.
+  Running headers, page numbers matching the counter, end ornament on the conclusion page. Text is unchanged.
 - **Update (Dec 2026):** levels re-ordered to 01 Meet the Player · 02 The Inner Universe · 03 Five Worlds, Five Perspectives ·
   04 Beyond the Classroom · 05 Player Profile (CV) · 06 What I Take With Me. Level numbers/tags in panels now come from
   `levels.ts` (no hard-coded "LEVEL 0x"); hub portals in `rooms.ts` re-ordered so the dotted path follows the new order.
