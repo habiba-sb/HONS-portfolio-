@@ -14,7 +14,7 @@ Persistent progress log. **Read this first when resuming.** Update at the end of
 | 6 | Testing, build, README, publish | ✅ tested (Playwright desktop + mobile, full playthrough, prod build); artifact published |
 
 Published artifact (private until shared from claude.ai): https://claude.ai/artifact/LvphWwfBnwRbfjvkMHDzFn
-(slug a161731a-e8cc-415e-9065-0f84e43972fd). To republish: `npm run build`, then publish every file in dist/ EXCEPT the PDF.
+(slug a161731a-e8cc-415e-9065-0f84e43972fd; now public, latest version 1797064455-c5d0 with the new level order + photos). To republish: `npm run build`, then publish every file in dist/ EXCEPT the PDF.
 
 ## Completed
 - **Update (Dec 2026):** levels re-ordered to 01 Meet the Player · 02 The Inner Universe · 03 Five Worlds, Five Perspectives ·
