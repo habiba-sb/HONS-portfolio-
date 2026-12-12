@@ -67,7 +67,8 @@ Published artifact (private until shared from claude.ai): https://claude.ai/arti
 - Playwright scripts used: full playthrough (fresh save → Mission Complete), panel screenshots desktop + iPhone 13, prod smoke test (Pixel 7 D-pad). All passed with zero console errors.
 
 ## Next steps
-1. Code is on GitHub: https://github.com/habiba-sb/HONS-portfolio- (branch `main`). Import that repo on Vercel → public URL
-   (every push redeploys). In a new session: clone it, read this file, continue.
+1. Code is on GitHub: https://github.com/habiba-sb/HONS-portfolio- (branch `main`). Public site via GitHub Pages:
+   https://habiba-sb.github.io/HONS-portfolio-/ (workflow `.github/workflows/deploy-pages.yml` → `gh-pages` branch;
+   Settings → Pages must be set to "Deploy from a branch: gh-pages / root"). In a new session: clone it, read this file, continue.
 2. (Optional) photo captions in src/content/gallery.ts.
 3. Resolve the name question (Salem vs Balboul) if a change is wanted.

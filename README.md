@@ -54,9 +54,13 @@ The project is a plain static site, so any static host works. `vercel.json` and 
    (build command `npm run build`, publish directory `dist`; both come from `netlify.toml`).
 2. Or, with no GitHub: run `npm run build` and drag the `dist` folder onto <https://app.netlify.com/drop>.
 
-### Option C — GitHub Pages
-Run `npm run build` and publish the `dist` folder (for example with the `gh-pages` package:
-`npx gh-pages -d dist`). The build uses relative paths, so it works from a sub-folder URL.
+### Option C — GitHub Pages (set up)
+Live URL: **https://habiba-sb.github.io/HONS-portfolio-/**
+
+`.github/workflows/deploy-pages.yml` builds the site on every push to `main` and publishes `dist/` to the
+`gh-pages` branch. One-time setting: GitHub → repo **Settings → Pages → Build and deployment → Source:
+"Deploy from a branch"**, branch **gh-pages**, folder **/ (root)** → Save. The build uses relative paths,
+so it works from the `/HONS-portfolio-/` sub-folder.
 
 ---
 
