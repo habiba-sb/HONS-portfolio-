@@ -90,7 +90,7 @@ To re-render the CV image after changing the PDF:
    src/assets/gallery/class-1/   Debate
    src/assets/gallery/class-2/   Guest Speaker Session: Dr. Yousri
    src/assets/gallery/class-3/   Honors Marketplace
-   src/assets/gallery/class-4/   Media Literacy
+   src/assets/gallery/class-4/   Media Literacy (currently text only: remove 4 from textOnlyClasses in gallery.ts to show photos)
    src/assets/gallery/class-5/   Intercultural Potluck
    ```
 2. That's it: they appear automatically, sorted by file name (name them `01-...`, `02-...` to set the order).
