@@ -1,10 +1,9 @@
-// Synthesised retro sound effects and a soft ambient chiptune loop (Web Audio, no audio files needed).
+// Synthesised retro sound effects (Web Audio, no audio files needed).
 import { load, save } from './storage';
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
-let musicGain: GainNode | null = null;
-export const audioState = { sfx: load('sfx', true), music: load('music', true) };
+export const audioState = { sfx: load('sfx', true) };
 const listeners = new Set<() => void>();
 export const onAudioChange = (f: () => void) => { listeners.add(f); return () => listeners.delete(f); };
 const emit = () => listeners.forEach((f) => f());
@@ -14,15 +13,47 @@ function ac() {
     try {
       const A = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       ctx = new A();
-      master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination);
-      musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
+      // louder overall level, with a compressor so stacked notes never distort
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15;
+      comp.connect(ctx.destination);
+      master = ctx.createGain(); master.gain.value = 2.2; master.connect(comp);
     } catch { return null; }
   }
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
   return ctx;
 }
 
-function tone(freq: number, dur: number, { type = 'square' as OscillatorType, vol = 0.06, at = 0, slide = 0, dest = null as AudioNode | null } = {}) {
+// ---------- Unlocking audio ----------
+// Browsers only allow sound after a user gesture. Laptops (keyboard/mouse), iPads and phones each fire different
+// first events, so listen to all of them and keep trying until the audio context is actually running.
+// On iOS/iPadOS a silent buffer must be played inside the gesture, and audioSession "playback" lets the
+// effects play even when the device's silent switch is on.
+let unlocked = false;
+function unlockFromGesture() {
+  const nav = navigator as Navigator & { audioSession?: { type: string } };
+  try { if (nav.audioSession) nav.audioSession.type = 'playback'; } catch { /* not supported */ }
+  const a = ac(); if (!a) return;
+  try {
+    const src = a.createBufferSource(); src.buffer = a.createBuffer(1, 1, 22050);
+    src.connect(a.destination); src.start(0);
+  } catch { /* ignore */ }
+  const done = () => {
+    if (a.state !== 'running' || unlocked) return;
+    unlocked = true;
+    for (const ev of GESTURES) window.removeEventListener(ev, unlockFromGesture, true);
+  };
+  a.resume().then(done, () => {});
+  done();
+}
+const GESTURES = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'] as const;
+if (typeof window !== 'undefined') {
+  for (const ev of GESTURES) window.addEventListener(ev, unlockFromGesture, { capture: true, passive: true });
+  // Safari suspends ("interrupted") audio when the tab is hidden; resume when it comes back
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); });
+}
+
+function tone(freq: number, dur: number, { type = 'square' as OscillatorType, vol = 0.06, at = 0, slide = 0 } = {}) {
   const a = ac(); if (!a || !master) return;
   const t = a.currentTime + at;
   const o = a.createOscillator(); const g = a.createGain();
@@ -31,7 +62,7 @@ function tone(freq: number, dur: number, { type = 'square' as OscillatorType, vo
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(dest ?? master);
+  o.connect(g); g.connect(master);
   o.start(t); o.stop(t + dur + 0.05);
 }
 
@@ -64,40 +95,7 @@ export const sfx = {
   complete: () => play(() => [523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, i === 5 ? 0.6 : 0.12, { vol: 0.05, at: i * 0.12, type: i % 2 ? 'triangle' : 'square' }))),
 };
 
-// ---------- Ambient music: slow arpeggios over soft pad chords ----------
-const CHORDS = [[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]];
-let timer: number | null = null;
-let step = 0;
-let nextTime = 0;
-function schedule() {
-  const a = ctx; if (!a || !musicGain) return;
-  while (nextTime < a.currentTime + 0.4) {
-    const chord = CHORDS[Math.floor(step / 16) % CHORDS.length];
-    const i = step % 16;
-    if (i === 0) chord.forEach((f) => tone(f / 2, 3.2, { type: 'triangle', vol: 0.035, at: nextTime - a.currentTime, dest: musicGain }));
-    if (i % 2 === 0) {
-      const pat = [0, 1, 2, 1, 2, 0, 1, 2];
-      const f = chord[pat[(i / 2) % 8]] * (i >= 8 ? 2 : 1) * 2;
-      tone(f, 0.25, { type: 'sine', vol: 0.03, at: nextTime - a.currentTime, dest: musicGain });
-    }
-    step++;
-    nextTime += 0.2;
-  }
-}
-function startMusic() {
-  const a = ac(); if (!a || !musicGain || timer !== null) return;
-  nextTime = a.currentTime + 0.1;
-  musicGain.gain.cancelScheduledValues(a.currentTime);
-  musicGain.gain.linearRampToValueAtTime(0.55, a.currentTime + 2);
-  timer = window.setInterval(schedule, 100);
-}
-function stopMusic() {
-  if (timer !== null) { clearInterval(timer); timer = null; }
-  if (ctx && musicGain) musicGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.3);
-}
-
-/** Call from a user gesture (click / key) to unlock audio and start music if enabled. */
-export function unlockAudio() { ac(); if (audioState.music) startMusic(); }
+/** Call from a user gesture (click / key) to make sure audio is running. */
+export function unlockAudio() { unlockFromGesture(); }
 
 export function setSfx(on: boolean) { audioState.sfx = on; save('sfx', on); emit(); if (on) sfx.blip(); }
-export function setMusic(on: boolean) { audioState.music = on; save('music', on); emit(); if (on) startMusic(); else stopMusic(); }

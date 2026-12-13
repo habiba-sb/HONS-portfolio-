@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { levels } from '../content/levels';
 import { site } from '../content/site';
-import { audioState, onAudioChange, setMusic, setSfx, sfx } from '../engine/audio';
+import { audioState, onAudioChange, setSfx, sfx } from '../engine/audio';
 import { isComplete, isUnlocked, useProgress } from '../engine/progress';
 import type { RoomId } from '../game/rooms';
 
@@ -17,9 +17,6 @@ export function SoundButtons() {
     <>
       <button className={`pbtn icon ${a.sfx ? '' : 'off'}`} onClick={() => setSfx(!a.sfx)} aria-pressed={a.sfx} aria-label={a.sfx ? 'Mute sound effects' : 'Unmute sound effects'} title="Sound effects">
         <span className={a.sfx ? '' : 'strike'}>SFX</span>
-      </button>
-      <button className={`pbtn icon ${a.music ? '' : 'off'}`} onClick={() => setMusic(!a.music)} aria-pressed={a.music} aria-label={a.music ? 'Turn music off' : 'Turn music on'} title="Music">
-        <span className={a.music ? '' : 'strike'}>♪</span>
       </button>
     </>
   );

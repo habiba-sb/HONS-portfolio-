@@ -12,7 +12,7 @@ Visitors press **START**, walk a pixel avatar around a small universe and open s
 | 05 | Player Profile | The complete CV as one page (zoom, large view, PDF download) |
 | 06 | What I Take With Me | The overall course reflection as a final flight → **MISSION COMPLETE** |
 
-Built with React 18 + TypeScript + Vite, HTML5 Canvas for the game world, Web Audio for the sound
+Built with React 18 + TypeScript + Vite, HTML5 Canvas for the game world, Web Audio for the sound effects
 (no audio files), and local fonts. No backend: the build is a static site.
 
 ---

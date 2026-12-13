@@ -17,6 +17,11 @@ Published artifact (private until shared from claude.ai): https://claude.ai/arti
 (slug a161731a-e8cc-415e-9065-0f84e43972fd; now public, latest version 1797083202-30f1 with the new level order + photos). To republish: `npm run build`, then publish every file in dist/ EXCEPT the PDF.
 
 ## Completed
+- **Audio (Dec 2026):** background music removed at the user's request (only sound effects, one "SFX" toggle).
+  Sound effects now unlock on any first pointer/touch/mouse/key gesture (with an iOS silent-buffer unlock and
+  `navigator.audioSession.type = 'playback'` so iPad/iPhone play even in silent mode), resume after the tab is hidden,
+  and are louder (master gain 2.2 into a compressor). Tested with Chromium's strict autoplay policy: keyboard-only,
+  mouse-only and iPad touch all start the audio and play effects.
 - **Flipbook rebuilt (Dec 2026):** text used to overflow/clip on the fixed-ratio pages. Now every page is laid out at
   a fixed design size (420×594 px) and scaled to fit the screen, and the content in `src/content/interview.ts` is
   auto-paginated at runtime (`paginate()` in `src/levels/Flipbook.tsx`): numbered headings and the photo collage start
